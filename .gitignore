@@ -1,0 +1,15 @@
+# Original dataset is private to the submission and must not be uploaded.
+raw/
+
+# Python environments and caches.
+.venv/
+venv/
+__pycache__/
+
+# Ignore generated models except the required deployable app model.
+*.joblib
+!results/model.joblib
+
+# Secrets and operating-system metadata.
+.env
+.DS_Store
