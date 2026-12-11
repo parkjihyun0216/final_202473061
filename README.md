@@ -40,7 +40,7 @@ python -m streamlit run app.py
 
 배포 주소:
 
-- 공개 GitHub 저장소: https://github.com/parkjihyun0216/final-202473061
+- 공개 GitHub 저장소: https://github.com/parkjihyun0216/final_202473061
 - Streamlit 앱: https://final-202473061.streamlit.app/
 
 ## 4. 결과
