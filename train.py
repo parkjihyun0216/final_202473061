@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 import joblib
@@ -222,4 +224,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    captured_output = StringIO()
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        with redirect_stdout(captured_output), redirect_stderr(captured_output):
+            main()
+    finally:
+        output = captured_output.getvalue()
+        (RESULTS_DIR / "train_log.txt").write_text(output, encoding="utf-8")
+        print(output, end="")

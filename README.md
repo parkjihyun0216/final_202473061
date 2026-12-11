@@ -36,7 +36,7 @@ python check.py check_final.txt
 python -m streamlit run app.py
 ```
 
-`clean.py`는 `raw/따릉이_B.csv`를 바꾸지 않고 `data/clean.csv`를 만듭니다. `train.py`는 실행 결과를 `results/train_log.txt`에 기록하고, 오분류 사례와 앱 모델을 `results/`에 저장합니다. 앱을 배포할 때 `raw/`는 올리지 않습니다.
+`clean.py`는 `raw/따릉이_B.csv`를 바꾸지 않고 `data/clean.csv`를 만듭니다. `train.py`는 전체 출력을 화면에 표시하고 UTF-8 `results/train_log.txt`로 저장하며, 오분류 사례와 앱 모델도 `results/`에 저장합니다. 앱을 배포할 때 `raw/`는 올리지 않습니다.
 
 ## 4. 결과
 

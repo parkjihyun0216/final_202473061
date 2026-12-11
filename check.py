@@ -18,7 +18,9 @@ PLACEHOLDER_PATTERN = re.compile(
     re.IGNORECASE,
 )
 INCOMPLETE_REFLECTION_PATTERN = re.compile(
-    r"성찰\s*초안|제출\s*전에\s*본인\s*경험에\s*맞게\s*확인",
+    r"(?im)^\s*#{1,6}\s*성찰\s*초안\b|"
+    r"성찰\s*초안은\s*본인이\s*직접|"
+    r"제출\s*전에\s*본인\s*경험에\s*맞게\s*확인",
     re.IGNORECASE,
 )
 SECRET_PATTERN = re.compile(
