@@ -97,4 +97,4 @@ python -m streamlit run app.py
 python check.py check_final.txt
 ```
 
-`raw/` 원본과 `.venv/`는 제출하지 않습니다. 제출 전 `check_final.txt`의 마지막 줄이 `FAIL 0개`인지 확인하고, Streamlit 앱을 공개 저장소에서 배포한 뒤 저장소 주소와 앱 주소를 LMS에 제출합니다.
+검사는 `AI_LOG.md`에 작성이 끝나지 않은 기록이 남아 있는지도 확인합니다. `raw/` 원본과 `.venv/`는 제출하지 않습니다. 제출 전 `check_final.txt`의 마지막 줄이 `FAIL 0개`인지 확인하고, Streamlit 앱을 공개 저장소에서 배포한 뒤 저장소 주소와 앱 주소를 LMS에 제출합니다.

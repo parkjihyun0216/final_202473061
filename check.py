@@ -17,6 +17,10 @@ PLACEHOLDER_PATTERN = re.compile(
     r"미작성|작성\s*필요|\[(?:입력|출력|학번|계정)\]",
     re.IGNORECASE,
 )
+INCOMPLETE_REFLECTION_PATTERN = re.compile(
+    r"성찰\s*초안|제출\s*전에\s*본인\s*경험에\s*맞게\s*확인",
+    re.IGNORECASE,
+)
 SECRET_PATTERN = re.compile(
     r"""(?im)^\s*api_key\s*=\s*["'][^"']+["']"""
 )
@@ -112,8 +116,14 @@ def run_checks() -> list[str]:
 
     ai_log = ROOT / "AI_LOG.md"
     ai_text = ai_log.read_text(encoding="utf-8") if ai_log.is_file() else ""
-    ai_ok = bool(ai_text.strip()) and not PLACEHOLDER_PATTERN.search(ai_text)
-    results.append(f"{'PASS' if ai_ok else 'FAIL'} 8 - AI 기록에 빈칸 표시 없음")
+    ai_ok = (
+        bool(ai_text.strip())
+        and not PLACEHOLDER_PATTERN.search(ai_text)
+        and not INCOMPLETE_REFLECTION_PATTERN.search(ai_text)
+    )
+    results.append(
+        f"{'PASS' if ai_ok else 'FAIL'} 8 - AI 기록에 빈칸·성찰 초안 표시 없음"
+    )
 
     failures = sum(line.startswith("FAIL") for line in results)
     results.append(f"FAIL {failures}개")
