@@ -28,6 +28,16 @@ SECRET_PATTERN = re.compile(
 )
 PHONE_PATTERN = re.compile(r"(?<!\d)01[016789][-\s]?\d{3,4}[-\s]?\d{4}(?!\d)")
 EMAIL_PATTERN = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
+README_SECTION_HEADINGS = [
+    "## 1. 문제",
+    "## 2. 데이터 정제",
+    "## 3. 실행 방법",
+    "## 4. 결과",
+    "## 5. 실패 사례",
+    "## 6. 한계",
+    "## 7. 연결한 개념",
+    "## 8. 위험 점검",
+]
 
 
 def project_files(suffixes: set[str]) -> list[Path]:
@@ -49,9 +59,14 @@ def run_checks() -> list[str]:
 
     readme = ROOT / "README.md"
     readme_text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
-    readme_ok = "넣으면" in readme_text and not PLACEHOLDER_PATTERN.search(readme_text)
+    readme_sections = re.findall(r"(?m)^## \d+\. .+$", readme_text)
+    readme_ok = (
+        "넣으면" in readme_text
+        and readme_sections == README_SECTION_HEADINGS
+        and not PLACEHOLDER_PATTERN.search(readme_text)
+    )
     results.append(
-        f"{'PASS' if readme_ok else 'FAIL'} 1 - README 문제 문장과 빈칸 표시"
+        f"{'PASS' if readme_ok else 'FAIL'} 1 - README 목차·문제 문장·빈칸 표시"
     )
 
     clean_path = ROOT / "data" / "clean.csv"
